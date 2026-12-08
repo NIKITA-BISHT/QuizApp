@@ -27,4 +27,9 @@ public class TopicController {
     public List<TopicResponse> getAll() {
         return topicService.getAll();
     }
+
+    @GetMapping("/{id}")
+    public TopicResponse getById(@PathVariable Long id) {
+        return topicService.getById(id);
+    }
 }

@@ -8,4 +8,5 @@ import java.util.List;
 public interface TopicService {
     TopicResponse create(TopicRequest request);
     List<TopicResponse> getAll();
+    TopicResponse getById(Long id);
 }

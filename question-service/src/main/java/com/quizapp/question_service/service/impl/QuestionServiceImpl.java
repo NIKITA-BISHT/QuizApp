@@ -117,8 +117,9 @@ public class QuestionServiceImpl implements QuestionService {
                 .map(answer -> {
                     Question q = byId.get(answer.questionId());
                     boolean correct = q.getCorrectOption() == answer.selectedOption();
-                    return new QuestionResultResponse(q.getId(), answer.selectedOption(),
-                            q.getCorrectOption(), correct, q.getExplanation());
+                    return new QuestionResultResponse(q.getId(), q.getQuestionText(),
+                            q.getOptionA(), q.getOptionB(), q.getOptionC(), q.getOptionD(),
+                            answer.selectedOption(), q.getCorrectOption(), correct, q.getExplanation());
                 })
                 .toList();
 

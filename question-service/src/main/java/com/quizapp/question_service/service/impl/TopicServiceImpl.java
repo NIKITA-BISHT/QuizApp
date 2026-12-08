@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.quizapp.question_service.exception.ResourceNotFoundException;
 
 import java.util.List;
 
@@ -39,4 +40,13 @@ public class TopicServiceImpl implements TopicService {
                 .map(topicMapper::toResponse)
                 .toList();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public TopicResponse getById(Long id) {
+        return topicRepository.findById(id)
+                .map(topicMapper::toResponse)
+                .orElseThrow(() -> new ResourceNotFoundException("Topic not found: " + id));
+    }
+
 }
