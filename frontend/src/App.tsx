@@ -9,6 +9,8 @@ import QuizDetailPage from './pages/QuizDetailPage';
 import TakeQuizPage from './pages/TakeQuizPage';
 import AttemptResultPage from './pages/AttemptResultPage';
 import HistoryPage from './pages/HistoryPage';
+import AdminQuestionsPage from './pages/AdminQuestionsPage';
+import AdminTopicsPage from './pages/AdminTopicsPage';
 
 export default function App() {
     return (
@@ -24,6 +26,10 @@ export default function App() {
                     <Route path="/quizzes/:id/take" element={<TakeQuizPage />} />
                     <Route path="/attempts/:id" element={<AttemptResultPage />} />
                     <Route path="/history" element={<HistoryPage />} />
+                    <Route element={<ProtectedRoute adminOnly />}>
+                        <Route path="/admin/questions" element={<AdminQuestionsPage />} />
+                        <Route path="/admin/topics" element={<AdminTopicsPage />} />
+                    </Route>
                 </Route>
 
                 <Route path="*" element={<Navigate to="/" replace />} />
